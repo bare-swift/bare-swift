@@ -37,7 +37,7 @@ Phase 1 will produce 10 packages over 4–6 months. Without enforced conventions
 
 ### Swift target and platforms
 
-- Minimum Swift 6.0 (`swift-tools-version: 6.0` in Package.swift).
+- Minimum Swift 6.4 (`swift-tools-version: 6.4` in Package.swift). Raised from 6.0 by [RFC-0044](./0044-swift-6.4-toolchain-floor.md).
 - macOS 14+ and Linux (Ubuntu 22.04 + 24.04) are required.
 - Windows is best-effort. If a package excludes Windows, document why in its README.
 - Embedded Swift is out of scope for v1; flag as future work where applicable.
