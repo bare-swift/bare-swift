@@ -59,7 +59,10 @@ jobs:
 
   sanitizers:
     if: ${{ inputs.run-sanitizers }}
-    runs-on: macos-26
+    # Linux: macOS runners are the org's bottleneck. LeakSanitizer is off
+    # because Linux ASan enables it by default and it flags Swift runtime
+    # allocations; macOS ASan (the previous runner) never ran it.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install Swift
@@ -69,10 +72,12 @@ jobs:
       - name: Test with ThreadSanitizer
         run: swift test --sanitize=thread -Xswiftc -strict-concurrency=complete
       - name: Test with AddressSanitizer
+        env:
+          ASAN_OPTIONS: detect_leaks=0
         run: swift test --sanitize=address -Xswiftc -strict-concurrency=complete
 
   docc:
-    runs-on: macos-26
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install Swift
@@ -88,7 +93,7 @@ jobs:
 
   api-stability:
     if: ${{ inputs.check-api-stability }}
-    runs-on: macos-26
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
