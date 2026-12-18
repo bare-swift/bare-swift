@@ -4,7 +4,7 @@
 **Status:** Recommendation
 **Author:** bare-swift project lead
 
-This document reviews Phases 38–40 together. [RFC-0045](../../rfcs/0045-phase-38-anchor-cleanup-server-primitives.md) and its amendment 1 anchored all three phases, and they shipped in one session. It also records the start of Phases 41 and 42 under [RFC-0046](../../rfcs/0046-phase-41-anchor-stability-gap-fill-reactor.md).
+This document reviews Phases 38–40 together. [RFC-0045](../../rfcs/0045-phase-39-anchor-server-primitives-arc.md) and its amendment 1 anchored all three phases, and they shipped in one session. It also records the start of Phases 41 and 42 under [RFC-0046](../../rfcs/0046-phase-41-anchor-stability-gap-fill-reactor.md).
 
 ---
 
