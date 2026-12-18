@@ -91,12 +91,12 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install Swift
         uses: SwiftyLab/setup-swift@latest
         with:
           swift-version: "6.4"
-        with:
-          fetch-depth: 0
       - name: Determine previous tag
         id: prev
         run: echo "tag=$(git tag --sort=-v:refname | head -1)" >> $GITHUB_OUTPUT
