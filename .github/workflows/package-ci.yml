@@ -35,16 +35,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15,    swift: "6.0", install-swift: false }
-          - { os: ubuntu-22.04, swift: "6.0", install-swift: true }
-          - { os: ubuntu-22.04, swift: "6.1", install-swift: true }
-          - { os: ubuntu-24.04, swift: "6.0", install-swift: true }
-          - { os: ubuntu-24.04, swift: "6.1", install-swift: true }
+          # Swift 6.4 is the toolchain floor (RFC-0044). GitHub's GA macOS
+          # images don't ship Xcode 27 yet, so macOS installs the swift.org
+          # toolchain the same way Linux does.
+          - { os: macos-26,     swift: "6.4" }
+          - { os: ubuntu-22.04, swift: "6.4" }
+          - { os: ubuntu-24.04, swift: "6.4" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Swift
-        if: ${{ matrix.install-swift }}
         uses: SwiftyLab/setup-swift@latest
         with:
           swift-version: ${{ matrix.swift }}
@@ -59,18 +59,26 @@ jobs:
 
   sanitizers:
     if: ${{ inputs.run-sanitizers }}
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+      - name: Install Swift
+        uses: SwiftyLab/setup-swift@latest
+        with:
+          swift-version: "6.4"
       - name: Test with ThreadSanitizer
         run: swift test --sanitize=thread -Xswiftc -strict-concurrency=complete
       - name: Test with AddressSanitizer
         run: swift test --sanitize=address -Xswiftc -strict-concurrency=complete
 
   docc:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+      - name: Install Swift
+        uses: SwiftyLab/setup-swift@latest
+        with:
+          swift-version: "6.4"
       - name: Build DocC (all targets)
         if: ${{ inputs.docc-target == '' }}
         run: swift package generate-documentation --warnings-as-errors
@@ -80,9 +88,13 @@ jobs:
 
   api-stability:
     if: ${{ inputs.check-api-stability }}
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+      - name: Install Swift
+        uses: SwiftyLab/setup-swift@latest
+        with:
+          swift-version: "6.4"
         with:
           fetch-depth: 0
       - name: Determine previous tag
