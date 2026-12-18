@@ -34,7 +34,9 @@ A December 2026 review of the org found:
 | 38B | swift-jwt-verify | Drop the direct Foundation import and pass `[UInt8]` to swift-crypto. CHANGELOG records the remaining transitive dependency. | swift-jwt-verify#2 |
 | 38C | bare-swift-cli | Add CHANGELOG and release workflow, then tag v0.1.0 after the Swift 6.4 PR | bare-swift-cli#2 |
 | 38E | swift-greet | Drop the Foundation import from the demo, trimming whitespace with the stdlib | swift-greet#2 |
-| 38D | bare-swift | Add the `http` and `compression` tiers to the `packages/index.json` schema comment | this PR |
+| 38D | bare-swift | Add the `http` and `compression` tiers to the `packages/index.json` schema comment | bare-swift#2 |
+| 38F | swift-uuid | Drop the Foundation import (`Date()` for v7/ULID time) in favour of `clock_gettime`; fold in the ULID work from 40B | swift-uuid#2 |
+| 38G | swift-oauth2-client | Drop the direct Foundation import from `PKCE.swift`, as in 38B | swift-oauth2-client#2 |
 
 Phase 38 closes with **one** combined retrospective.
 
@@ -49,12 +51,12 @@ Each package follows RFC-0001 (Sendable, typed throws, one error enum, no Founda
 | **39A** | `swift-httparse` | `httparse` | Zero-copy HTTP/1.x request and response head parser. It's the base layer of any server or client, and the existing header packages plug into it. | M |
 | **39B** | `swift-form-urlencoded` | `form_urlencoded` | Parses and serializes form bodies and query strings, reusing `swift-uri`'s percent-encoding tables. | S |
 | **40A** | `swift-semver` | `semver` | Parses versions and requirements. The CLI and the package index need it. | S |
-| **40B** | `swift-ulid` | `ulid` | Sortable IDs to sit next to `swift-uuid`. Depends on 40D for entropy. | S |
+| ~~40B~~ | ~~`swift-ulid`~~ | `ulid` | **Dropped (amendment 1).** `swift-uuid` already ships `ULID`; the missing pieces moved to 38F. | — |
 | **40C** | `swift-base32` | `data-encoding` (base32 vectors) | Completes the encoding tier, and is needed for TOTP secrets. | S |
 | **40D** | `swift-random` | `rand_core`, `rand_xoshiro`, `getrandom` | Seedable PRNGs and OS entropy through the `getrandom`/`arc4random_buf` syscall wrappers (Glibc and Darwin only, no Foundation). | S–M |
 | **41A** | `swift-lru` | `lru` | Bounded O(1) cache, for JWKS caching, DNS and the like. | S |
 
-Phase 39 is the HTTP pair. Phase 40 batches four small T1 packages in a single phase with a single retrospective. `swift-lru` can ride along in Phase 40 if the schedule allows.
+Phase 39 is the HTTP pair. Phase 40 batches three small T1 packages (four with `swift-lru`) in a single phase with a single retrospective. `swift-lru` can ride along in Phase 40 if the schedule allows.
 
 ### Process change
 
@@ -104,6 +106,12 @@ RFC-0043 (oauth2-client v0.4) can resume under D1 once the server primitives arc
 ## Migration impact
 
 None for existing packages: Phase 38 is non-breaking and Phase 39+ adds only new packages. `swift-uri` may gain an internal API for 39B's percent-encoding reuse, which would be additive.
+
+## Amendment 1 (2026-12-18)
+
+A full re-audit of `Sources/` across all repos found one more direct Foundation import (swift-uuid, used for `Date()`) and one already known (swift-oauth2-client's PKCE). Both are now Phase 38 tranches (38F, 38G).
+
+The audit also found that `swift-uuid` already contains a `ULID` type, translated from the same `ulid` crate. A separate `swift-ulid` package would duplicate it, so 40B is dropped. Its remaining scope (ordering, increment, monotonic generator and the rest of the ulid-rs vectors) lands in swift-uuid#2, released as swift-uuid 0.2.0. Phase 40 now needs three new repos (`swift-semver`, `swift-base32`, `swift-random`) plus `swift-lru`.
 
 ## Resolution
 
