@@ -222,7 +222,7 @@
       "module": "JWTVerify",
       "tagline": "JWS-compact JWT verifier and signer (HS256 + ES256 + ES384 + ES512 + EdDSA, with optional kid) — wraps swift-crypto. Sendable, Foundation-free public API.",
       "repo": "https://github.com/bare-swift/swift-jwt-verify",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source_crate": null,
       "tier": "http"
     },
@@ -294,7 +294,7 @@
       "module": "OAuth2Client",
       "tagline": "RFC 6749 OAuth 2.0 client — token endpoint (v0.1) + auth flow start (v0.2: auth URL + PKCE + state/nonce + Basic auth) + token caching + OIDC ID-token claims (v0.3). Sendable, public API Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-oauth2-client",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source_crate": null,
       "tier": "http"
     },
@@ -402,7 +402,7 @@
       "module": "UUID",
       "tagline": "RFC 9562 UUIDs (v4, v7) and ULIDs — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-uuid",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": "uuid",
       "tier": "foundation"
     },
@@ -438,9 +438,63 @@
       "module": "Greet",
       "tagline": "A friendly greeter — Phase 0 demo package.",
       "repo": "https://github.com/bare-swift/swift-greet",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source_crate": null,
       "tier": "demo"
+    },
+    {
+      "name": "swift-httparse",
+      "module": "HTTPParse",
+      "tagline": "Incremental HTTP/1.x request and response head parser — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-httparse",
+      "version": "0.1.0",
+      "source_crate": "httparse",
+      "tier": "http"
+    },
+    {
+      "name": "swift-form-urlencoded",
+      "module": "FormURLEncoded",
+      "tagline": "application/x-www-form-urlencoded parse and serialize (WHATWG URL spec) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-form-urlencoded",
+      "version": "0.1.0",
+      "source_crate": "form_urlencoded",
+      "tier": "http"
+    },
+    {
+      "name": "swift-semver",
+      "module": "SemVer",
+      "tagline": "Semantic Versioning 2.0 versions and Cargo-style requirements — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-semver",
+      "version": "0.1.0",
+      "source_crate": "semver",
+      "tier": "util"
+    },
+    {
+      "name": "swift-base32",
+      "module": "Base32",
+      "tagline": "RFC 4648 Base32 and Base32hex, padded and unpadded, with strict decoding — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-base32",
+      "version": "0.1.0",
+      "source_crate": "data-encoding",
+      "tier": "encoding"
+    },
+    {
+      "name": "swift-random",
+      "module": "Random",
+      "tagline": "Seedable xoshiro/xoroshiro and SplitMix64 generators with jump functions — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-random",
+      "version": "0.1.0",
+      "source_crate": "rand_xoshiro",
+      "tier": "util"
+    },
+    {
+      "name": "swift-lru",
+      "module": "LRU",
+      "tagline": "Copy-on-write LRU cache with O(1) get, put and eviction — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-lru",
+      "version": "0.1.0",
+      "source_crate": "lru",
+      "tier": "util"
     }
   ]
 }
