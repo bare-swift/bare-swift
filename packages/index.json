@@ -1,5 +1,5 @@
 {
-  "$schema_comment": "Each entry: name, module, tagline (1-line), repo (https URL), version (semver), source_crate (or null), tier (one of: foundation, encoding, hashing, format, observability, config, util, demo).",
+  "$schema_comment": "Each entry: name, module, tagline (1-line), repo (https URL), version (semver), source_crate (or null), tier (one of: foundation, encoding, hashing, compression, format, http, observability, config, util, demo).",
   "packages": [
     {
       "name": "swift-base64",
