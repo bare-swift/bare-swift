@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft |
+| Status | Accepted |
 | Author | satishbabariya |
 | Created | 2026-12-18 |
-| Resolution | _(filled at merge)_ |
+| Resolution | Accepted 2026-12-18. Crypto stance decided (see Decisions). |
 
 > Number 0045 is reserved: RFC-0044 (Swift 6.4 toolchain floor) is in flight in a separate PR.
 
@@ -33,11 +33,12 @@ A December 2026 review of the org found:
 | 38A | swift-toml | Fix the cross-package DocC link so main goes green | swift-toml#2 |
 | 38B | swift-jwt-verify | Drop the direct Foundation import and pass `[UInt8]` to swift-crypto. CHANGELOG records the remaining transitive dependency. | swift-jwt-verify#2 |
 | 38C | bare-swift-cli | Add CHANGELOG and release workflow, then tag v0.1.0 after the Swift 6.4 PR | bare-swift-cli#2 |
+| 38E | swift-greet | Drop the Foundation import from the demo, trimming whitespace with the stdlib | swift-greet#2 |
 | 38D | bare-swift | Add the `http` and `compression` tiers to the `packages/index.json` schema comment | this PR |
 
 Phase 38 closes with **one** combined retrospective.
 
-RFC-0043 (oauth2-client v0.4) moves back to the queue, and is reconsidered once there is a Foundation-free crypto story (see Unresolved questions).
+RFC-0043 (oauth2-client v0.4) moves back to the queue and may resume under decision D1 below.
 
 ### Phase 39+: server primitives arc
 
@@ -73,12 +74,32 @@ Phase 39 is the HTTP pair. Phase 40 batches four small T1 packages in a single p
 - `swift-random` touches libc directly. It needs per-platform `#if canImport(Glibc)` / `Darwin` / `Musl` branches and CI on each.
 - Deferring RFC-0043 again pushes back auth-tier adopters.
 
+## Decisions
+
+**D1. Crypto: swift-crypto is the one sanctioned Foundation-linking dependency.** The options were:
+- (a) accept swift-crypto as a sanctioned exception,
+- (b) port pure-Swift SHA-2 and HMAC,
+- (c) bridge BoringSSL through a C target.
+
+We chose (a):
+- ecosystem.md already says symmetric crypto in production stays with vetted code. (b) would hand-roll constant-time primitives, which is exactly the risk that document warns against.
+- (c) would duplicate swift-crypto's own BoringSSL vendoring and its maintenance.
+
+The rules that follow from D1:
+1. Only auth-tier packages (`swift-jwt-verify`, `swift-oauth2-client`, and future JOSE/JWKS work) may depend on swift-crypto.
+2. Package sources must never `import Foundation` themselves (enforced from Phase 38B on).
+3. Every package that depends on swift-crypto states in its README that it links Foundation transitively.
+4. `packages/index.json` gets no new field for this yet; the README note is the record.
+5. We revisit D1 if swift-crypto drops Foundation on Linux or if adopters ask for a Foundation-free auth stack.
+
+RFC-0043 (oauth2-client v0.4) can resume under D1 once the server primitives arc is underway.
+
+**D2. swift-greet becomes Foundation-free** (38E) rather than staying a non-conforming demo.
+
 ## Unresolved questions
 
-1. **Foundation-free crypto.** Options: (a) accept swift-crypto as the one sanctioned Foundation-linking dependency and document it, (b) port pure-Swift SHA-2 and HMAC (the "crypto-adjacent" wave, rejected 29 times), or (c) bridge BoringSSL through a C target with no Foundation. Needs its own RFC before RFC-0043 resumes.
-2. **`swift-httparse` API shape.** It could be `Span<UInt8>`-based (allowed by the 6.4 floor) or `UnsafeRawBufferPointer`-based. Header storage could be a fixed-capacity array, as in httparse, or growable.
-3. **Naming.** Either `swift-httparse` (after the crate) or `swift-http1`.
-4. **swift-greet.** Remove its Foundation import, or keep it as an explicitly non-conforming demo?
+1. **`swift-httparse` API shape.** It could be `Span<UInt8>`-based (allowed by the 6.4 floor) or `UnsafeRawBufferPointer`-based. Header storage could be a fixed-capacity array, as in httparse, or growable.
+2. **Naming.** Either `swift-httparse` (after the crate) or `swift-http1`. Leaning towards `swift-httparse`, to match the source-crate naming in the rest of the ecosystem.
 
 ## Migration impact
 
@@ -88,6 +109,6 @@ None for existing packages: Phase 38 is non-breaking and Phase 39+ adds only new
 
 _(Filled by the project lead at merge time.)_
 
-- **Accepted** / **Rejected** / **Withdrawn**
-- Date:
-- Notes:
+- **Accepted**
+- Date: 2026-12-18
+- Notes: Satish chose this direction (cleanup sweep, then server primitives) and delegated the remaining calls, including D1 and D2.
