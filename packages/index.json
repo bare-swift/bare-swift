@@ -24,7 +24,7 @@
       "module": "Bearer",
       "tagline": "RFC 6750 HTTP Bearer Authentication header parser + serializer + WWW-Authenticate challenge parser — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-bearer",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "http"
     },
@@ -42,7 +42,7 @@
       "module": "Bytes",
       "tagline": "Bytes value type + reader/writer cursors — Sendable, Foundation-free; bare-swift RFC-0006.",
       "repo": "https://github.com/bare-swift/swift-bytes",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "bytes",
       "tier": "foundation"
     },
@@ -123,7 +123,7 @@
       "module": "DotEnv",
       "tagline": ".env parser with ${VAR} expansion — Sendable, Foundation-free; pure function.",
       "repo": "https://github.com/bare-swift/swift-dotenv",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "dotenvy",
       "tier": "config"
     },
@@ -195,7 +195,7 @@
       "module": "JSONPointer",
       "tagline": "RFC 6901 JSON Pointer (standard + URI Fragment) — Sendable, Foundation-free, JSON-tree agnostic.",
       "repo": "https://github.com/bare-swift/swift-jsonpointer",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "jsonptr",
       "tier": "format"
     },
@@ -267,7 +267,7 @@
       "module": "MIME",
       "tagline": "RFC 9110 media-type parser, serializer, and curated IANA catalog — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-mime",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -348,7 +348,7 @@
       "module": "HTTPRange",
       "tagline": "RFC 7233 byte-range header parser, Content-Range serializer, satisfiability helper — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-range",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "http"
     },
