@@ -579,10 +579,10 @@ Production rule: bridge BoringSSL or libsodium. Pure-Swift crypto without audite
 
 | Need | Rust crate(s) | Tier | Notes |
 |---|---|---|---|
-| HTTP types | `http`, `http-body`, `http-body-util` | T1 | |
+| HTTP types | `http`, `http-body`, `http-body-util` | T1 | Planned: `swift-http` from `http` 1.6 (RFC-0048, Phase 46). |
 | HTTP/1 parser | `httparse` | T2 | |
 | HTTP date | `httpdate` | T1 | |
-| HTTP/1+2 server/client | `hyper`, `hyper-util` | T3 | |
+| HTTP/1+2 server/client | `hyper`, `hyper-util` | T3 | HTTP/1.1 planned as sans-IO `swift-http1` from `ureq-proto` 0.7 (RFC-0048, Phase 47); `hyper` itself is out of scope. |
 | HTTP/2 | `h2`, `nghttp2` | T3 | HPACK + state machine. |
 | HTTP/3 | `h3`, `quiche` | T4 | |
 | TLS-on-HTTP | `hyper-tls`, `hyper-rustls`, `hyper-openssl` | T1 | |
