@@ -330,13 +330,13 @@ The big one. Without swift-nio, you must build the reactor yourself.
 
 | Need | Rust crate(s) | Tier | Notes |
 |---|---|---|---|
-| OS event loop | `mio`, `polling`, `mio-extras` | T3 | epoll/kqueue/IOCP/io_uring abstraction. |
+| OS event loop | `mio`, `polling`, `mio-extras` | T3 | epoll/kqueue/IOCP/io_uring abstraction. Shipped: [swift-poll](https://github.com/bare-swift/swift-poll) 0.1 (`polling`, epoll + kqueue). |
 | io_uring | `io-uring`, `tokio-uring`, `glommio`, `monoio`, `rio` | T4 | Linux-specific. |
 | Async runtime | `tokio`, `async-std`, `smol`, `async-executor`, `async-global-executor`, `bastion`, `embassy-executor` | T4 | Swift has `Task`/executors; reactor + scheduler is the work. |
 | Future combinators | `futures`, `futures-util`, `futures-core`, `futures-channel`, `futures-executor`, `futures-io`, `futures-macro`, `futures-sink`, `futures-task`, `futures-timer`, `futures-intrusive`, `futures-retry` | T2 | Swift `AsyncSequence` covers most. |
 | Async traits | `async-trait`, `async-recursion` | ❌ | Swift native. |
 | Async streams | `tokio-stream`, `async-stream`, `futures-async-stream` | ❌ | Swift `AsyncSequence`. |
-| Async I/O | `tokio::io`, `async-fs`, `async-net`, `async-process` | T3 | |
+| Async I/O | `tokio::io`, `async-fs`, `async-net`, `async-process` | T3 | Shipped: [swift-net](https://github.com/bare-swift/swift-net) 0.1 (TCP, from `async-io`; RFC-0047). |
 | Codec framing | `tokio-util` (codec), `asynchronous-codec` | T2 | |
 | Async timers | `tokio::time`, `futures-timer`, `wasm-timer` | T2 | |
 | Single-threaded async | `monoio`, `glommio`, `tokio_uring` | T4 | |

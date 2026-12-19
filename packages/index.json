@@ -1,5 +1,5 @@
 {
-  "$schema_comment": "Each entry: name, module, tagline (1-line), repo (https URL), version (semver), source_crate (or null), tier (one of: foundation, encoding, hashing, compression, format, http, observability, config, util, demo).",
+  "$schema_comment": "Each entry: name, module, tagline (1-line), repo (https URL), version (semver), source_crate (or null), tier (one of: foundation, encoding, hashing, compression, format, http, io, observability, config, util, demo).",
   "packages": [
     {
       "name": "swift-base64",
@@ -504,6 +504,24 @@
       "version": "0.1.0",
       "source_crate": "csv",
       "tier": "format"
+    },
+    {
+      "name": "swift-poll",
+      "module": "Poll",
+      "tagline": "Readiness polling over epoll and kqueue (polling) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-poll",
+      "version": "0.1.0",
+      "source_crate": "polling",
+      "tier": "io"
+    },
+    {
+      "name": "swift-net",
+      "module": "Net",
+      "tagline": "Async TCP for Swift concurrency on swift-poll (async-io) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-net",
+      "version": "0.1.0",
+      "source_crate": "async-io",
+      "tier": "io"
     }
   ]
 }
