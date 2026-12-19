@@ -42,6 +42,9 @@ jobs:
           - { os: ubuntu-22.04, swift: "6.4" }
           - { os: ubuntu-24.04, swift: "6.4" }
     runs-on: ${{ matrix.os }}
+    # A healthy run takes 3-4 minutes on macOS and less on Linux. This caps a
+    # hung run; it does not count time spent waiting in the runner queue.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install Swift
