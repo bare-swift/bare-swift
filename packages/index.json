@@ -546,7 +546,7 @@
       "module": "Net",
       "tagline": "Async TCP, UDP and Unix sockets for Swift concurrency on swift-poll (async-io) — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-net",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": "async-io",
       "tier": "io"
     }
