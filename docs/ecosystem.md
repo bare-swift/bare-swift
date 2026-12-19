@@ -336,7 +336,7 @@ The big one. Without swift-nio, you must build the reactor yourself.
 | Future combinators | `futures`, `futures-util`, `futures-core`, `futures-channel`, `futures-executor`, `futures-io`, `futures-macro`, `futures-sink`, `futures-task`, `futures-timer`, `futures-intrusive`, `futures-retry` | T2 | Swift `AsyncSequence` covers most. |
 | Async traits | `async-trait`, `async-recursion` | ❌ | Swift native. |
 | Async streams | `tokio-stream`, `async-stream`, `futures-async-stream` | ❌ | Swift `AsyncSequence`. |
-| Async I/O | `tokio::io`, `async-fs`, `async-net`, `async-process` | T3 | Shipped: [swift-net](https://github.com/bare-swift/swift-net) 0.1 (TCP, from `async-io`; RFC-0047). |
+| Async I/O | `tokio::io`, `async-fs`, `async-net`, `async-process` | T3 | Shipped: [swift-net](https://github.com/bare-swift/swift-net) 0.2 (TCP, UDP and Unix domain sockets, from `async-io`; RFC-0047). |
 | Codec framing | `tokio-util` (codec), `asynchronous-codec` | T2 | |
 | Async timers | `tokio::time`, `futures-timer`, `wasm-timer` | T2 | |
 | Single-threaded async | `monoio`, `glommio`, `tokio_uring` | T4 | |
