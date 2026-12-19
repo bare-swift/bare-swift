@@ -470,6 +470,15 @@
       "tier": "http"
     },
     {
+      "name": "swift-http-server",
+      "module": "HTTPServer",
+      "tagline": "A small HTTP/1.1 server loop on swift-net and swift-http1, with limits, timeouts and graceful shutdown — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-http-server",
+      "version": "0.1.0",
+      "source_crate": null,
+      "tier": "io"
+    },
+    {
       "name": "swift-httpdate",
       "module": "HTTPDate",
       "tagline": "HTTP date parsing and IMF-fixdate formatting (httpdate) — Sendable, Foundation-free.",

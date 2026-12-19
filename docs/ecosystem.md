@@ -582,7 +582,7 @@ Production rule: bridge BoringSSL or libsodium. Pure-Swift crypto without audite
 | HTTP types | `http`, `http-body`, `http-body-util` | T1 | Shipped: [swift-http](https://github.com/bare-swift/swift-http) 0.1 (`http` 1.6; RFC-0048). |
 | HTTP/1 parser | `httparse` | T2 | |
 | HTTP date | `httpdate` | T1 | Shipped: [swift-httpdate](https://github.com/bare-swift/swift-httpdate) 0.1 (`httpdate` 1.0.4). |
-| HTTP/1+2 server/client | `hyper`, `hyper-util` | T3 | Shipped: [swift-http1](https://github.com/bare-swift/swift-http1) 0.1, a sans-IO HTTP/1.1 server and client from `ureq-proto` 0.7.2 (RFC-0048); `hyper` itself is out of scope. |
+| HTTP/1+2 server/client | `hyper`, `hyper-util` | T3 | Shipped: [swift-http1](https://github.com/bare-swift/swift-http1) 0.1, a sans-IO HTTP/1.1 server and client from `ureq-proto` 0.7.2 (RFC-0048), and [swift-http-server](https://github.com/bare-swift/swift-http-server) 0.1, a server loop with limits, timeouts and graceful shutdown on top of it (RFC-0050); `hyper` itself is out of scope. |
 | HTTP/2 | `h2`, `nghttp2` | T3 | HPACK + state machine. |
 | HTTP/3 | `h3`, `quiche` | T4 | |
 | TLS-on-HTTP | `hyper-tls`, `hyper-rustls`, `hyper-openssl` | T1 | |
