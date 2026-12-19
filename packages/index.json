@@ -15,7 +15,7 @@
       "module": "BasicAuth",
       "tagline": "RFC 7617 HTTP Basic Authentication header parser + serializer — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-basic-auth",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "http"
     },
@@ -96,7 +96,7 @@
       "module": "DDSketch",
       "tagline": "DDSketch quantile sketch with relative-error guarantees — Sendable, Foundation-free; mergeable.",
       "repo": "https://github.com/bare-swift/swift-ddsketch",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "sketches-ddsketch",
       "tier": "observability"
     },
@@ -141,7 +141,7 @@
       "module": "HdrHistogram",
       "tagline": "HdrHistogram — fixed-precision-per-decade quantile structure; Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-hdrhistogram",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "hdrhistogram",
       "tier": "observability"
     },
@@ -231,7 +231,7 @@
       "module": "LinkHeader",
       "tagline": "RFC 8288 Link: header parser + serializer with RFC 8187 extended values — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-link-header",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "http"
     },
@@ -357,7 +357,7 @@
       "module": "StatsD",
       "tagline": "StatsD wire-format encoder (Etsy + DogStatsD) — Sendable, Foundation-free; outputs Bytes for UDP send.",
       "repo": "https://github.com/bare-swift/swift-statsd",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "observability"
     },
