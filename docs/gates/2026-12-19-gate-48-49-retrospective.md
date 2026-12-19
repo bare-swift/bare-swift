@@ -46,7 +46,7 @@ This document reviews Phase 48 (swift-httpdate, and the `Date` header in swift-h
 
 The first version decoded a leading NUL as an abstract name on every platform, so macOS reported `@` plus zeros where Linux reported `(unnamed)`. Linux CI passed; macOS CI caught it (`unixStreamPairIsUnnamed`, `unixDatagramConnectAndPeer`). The fix: a leading NUL is abstract only on Linux, and unnamed elsewhere.
 
-**Rule for the ecosystem:** platform-specific decoding gets a test that runs on both platforms, and RFC-0047's "macOS green required" rule for the I/O tier stays. This is the second I/O-tier bug that only macOS CI found (the first was in swift-poll's kqueue code at gate 43–44).
+**Rule for the ecosystem:** platform-specific decoding gets a test that runs on both platforms, and RFC-0047's "macOS green required" rule for the I/O tier stays. This is the third I/O-tier bug that only macOS CI found. swift-poll's first macOS run found the other two (gate 43–44).
 
 ## Item 4: Other findings
 
@@ -62,7 +62,7 @@ The gate 46–47 retrospective said to revisit a reusable serve package once gra
 1. **Phase 50: `swift-signal`**, a port of `async-signal` (smol-rs), with a short design RFC first (RFC-0049). It installs handlers that only write to a self-pipe, and exposes the signals as an `AsyncSequence`. Phase 49's `UnixStream.pair()` is the pipe, so it builds directly on swift-net. The RFC settles which crate version, how handlers are chained with existing ones, and what is async-signal-safe in Swift. Needs a repository from Satish.
 2. **Phase 51: graceful shutdown and idle timeouts in `Examples/Serve`.** SIGTERM stops `accept`, lets open requests finish, then exits. Idle keep-alive connections close after a timeout (`withTimeout`). After that, decide on a reusable serve package with real code to look at.
 
-No 1.0 batch is due yet. Every package still below 1.0 was released or changed within the last 60 days, so none meets stability criterion S4.
+The next 1.0 batch is not scheduled here. The packages held back at gate 41–42 (swift-json and its dependents, the compression and observability stacks, idna, publicsuffix, multipart) each need an S1–S6 check first, which a later gate will do.
 
 ## Releases waiting on tags
 
