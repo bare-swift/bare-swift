@@ -452,6 +452,24 @@
       "tier": "http"
     },
     {
+      "name": "swift-http",
+      "module": "HTTP",
+      "tagline": "HTTP methods, status codes, headers, URIs and message heads (http) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-http",
+      "version": "0.1.0",
+      "source_crate": "http",
+      "tier": "http"
+    },
+    {
+      "name": "swift-http1",
+      "module": "HTTP1",
+      "tagline": "Sans-IO HTTP/1.1 server and client state machine (ureq-proto) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-http1",
+      "version": "0.1.0",
+      "source_crate": "ureq-proto",
+      "tier": "http"
+    },
+    {
       "name": "swift-form-urlencoded",
       "module": "FormURLEncoded",
       "tagline": "application/x-www-form-urlencoded parse and serialize (WHATWG URL spec) — Sendable, Foundation-free.",
