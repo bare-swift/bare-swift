@@ -73,10 +73,13 @@ About 4% lower on the mean, inside the spread of either. The package does more p
 
 RFC-0050's unresolved questions stay open: streaming bodies (wait for a user), a client package (wait for a consumer), several listeners (call `serve` per listener with a shared `Shutdown`).
 
-1. **Phase 54: 1.0 readiness review of the HTTP stack's leaves.** swift-httparse, swift-httpdate and swift-http are small, ported with full upstream tests, and now have a consumer in swift-http-server. Check each against docs/stability.md S1–S6; promote those that pass, and list what blocks the rest (S4's age rule will hold most back, which is itself the answer to record).
-2. **Phase 55: RFC-0051, WebSocket.** The next item in ecosystem Layer 18 that builds on what now exists: a sans-IO port of `tungstenite`'s protocol core (frames, masking, close handshake, Autobahn-style tests), and an upgrade hook in swift-http-server that hands the connection over after a 101. The RFC settles whether the hook is a handler return value or a separate `serve` mode.
+1. **Phase 54: RFC-0051, WebSocket.** The next item in ecosystem Layer 18 that builds on what now exists: a sans-IO port of `tungstenite`'s protocol core (frames, masking, close handshake, Autobahn-style tests), and an upgrade hook in swift-http-server that hands the connection over after a 101. The RFC settles whether the hook is a handler return value or a separate `serve` mode.
+
+**Not a phase: 1.0 for the HTTP leaves.** swift-httparse (first released 2026-12-18), swift-http and swift-httpdate (2026-12-19) all fail stability criterion S4 (no API change in the last 60 days) until mid-February 2027. Revisit them at the first gate after 2027-02-17.
+
+2. **Phase 55: build it** (new repositories from Satish if the RFC picks any).
 
 ## Releases
 
 - swift-http-server v0.1.0: tag requested from Satish (commit e0f1d58).
-- swift-http-server v0.1.1 after #2 merges.
+- swift-http-server v0.1.1 (commit acf177e; #2 merged): tag requested.
