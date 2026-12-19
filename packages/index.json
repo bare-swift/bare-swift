@@ -549,6 +549,15 @@
       "version": "0.3.0",
       "source_crate": "async-io",
       "tier": "io"
+    },
+    {
+      "name": "swift-signal",
+      "module": "AsyncSignal",
+      "tagline": "POSIX signals as an AsyncSequence on swift-net (async-signal) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-signal",
+      "version": "0.1.0",
+      "source_crate": "async-signal",
+      "tier": "io"
     }
   ]
 }
