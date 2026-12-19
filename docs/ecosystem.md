@@ -284,7 +284,7 @@ Distinct from cryptographic hashing — these are for hashmaps, partitioning, fi
 |---|---|---|---|
 | Process spawn / wait | `subprocess`, `duct`, `cmd_lib`, `command-group`, `os_pipe` | T2 | |
 | Process info | `sysinfo`, `procfs`, `psutil`, `heim` | T2 | |
-| Signal handling | `signal-hook`, `signal-hook-registry`, `signal-hook-tokio` | T2 | |
+| Signal handling | `signal-hook`, `signal-hook-registry`, `signal-hook-tokio` | T2 | Shipped: [swift-signal](https://github.com/bare-swift/swift-signal) 0.1 (from `async-signal`; RFC-0049). |
 | Process groups | `process-control`, `command-group` | T2 | |
 | Daemonization | `daemonize`, `daemon` | T2 | |
 | Resource limits | `rlimit`, `rusage` | T1 | |
