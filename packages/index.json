@@ -470,6 +470,15 @@
       "tier": "http"
     },
     {
+      "name": "swift-httpdate",
+      "module": "HTTPDate",
+      "tagline": "HTTP date parsing and IMF-fixdate formatting (httpdate) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-httpdate",
+      "version": "0.1.0",
+      "source_crate": "httpdate",
+      "tier": "http"
+    },
+    {
       "name": "swift-form-urlencoded",
       "module": "FormURLEncoded",
       "tagline": "application/x-www-form-urlencoded parse and serialize (WHATWG URL spec) — Sendable, Foundation-free.",
