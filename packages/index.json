@@ -6,7 +6,7 @@
       "module": "Base64",
       "tagline": "Sendable, Foundation-free Base64 (standard + URL-safe, padded + unpadded, constant-time).",
       "repo": "https://github.com/bare-swift/swift-base64",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "base64",
       "tier": "encoding"
     },
@@ -51,7 +51,7 @@
       "module": "CRC",
       "tagline": "CRC8/16/32/64 — generic engine + catalog (Ethernet, iSCSI, MODBUS, XMODEM, XZ, …).",
       "repo": "https://github.com/bare-swift/swift-crc",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "crc",
       "tier": "hashing"
     },
@@ -150,7 +150,7 @@
       "module": "Hex",
       "tagline": "Sendable, Foundation-free hex encoding (incl. constant-time).",
       "repo": "https://github.com/bare-swift/swift-hex",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "hex",
       "tier": "encoding"
     },
@@ -364,9 +364,9 @@
     {
       "name": "swift-time",
       "module": "Time",
-      "tagline": "Foundation-free wall-clock time primitives (Instant, Duration, Calendar) + RFC 3339 / RFC 1123 parsers — Sendable.",
+      "tagline": "Foundation-free wall-clock time primitives (Instant, Duration, Calendar), RFC 3339 / RFC 1123 / ISO 8601 parsers and humantime durations — Sendable.",
       "repo": "https://github.com/bare-swift/swift-time",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "foundation"
     },
@@ -411,7 +411,7 @@
       "module": "Varint",
       "tagline": "LEB128 (unsigned + signed) + ZigZag — protobuf-varint / DWARF / WASM wire-compatible.",
       "repo": "https://github.com/bare-swift/swift-varint",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "leb128",
       "tier": "encoding"
     },
@@ -420,7 +420,7 @@
       "module": "XXHash",
       "tagline": "xxHash (XXH32, XXH64, XXH3-64, XXH3-128) — Sendable, Foundation-free; xxhsum-compatible.",
       "repo": "https://github.com/bare-swift/swift-xxhash",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "twox-hash",
       "tier": "hashing"
     },
@@ -495,6 +495,15 @@
       "version": "0.1.0",
       "source_crate": "lru",
       "tier": "util"
+    },
+    {
+      "name": "swift-csv",
+      "module": "CSV",
+      "tagline": "Streaming CSV reader and writer (csv-core + csv) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-csv",
+      "version": "0.1.0",
+      "source_crate": "csv",
+      "tier": "format"
     }
   ]
 }
