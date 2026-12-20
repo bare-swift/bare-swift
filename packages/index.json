@@ -15,7 +15,7 @@
       "module": "BasicAuth",
       "tagline": "RFC 7617 HTTP Basic Authentication header parser + serializer — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-basic-auth",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source_crate": null,
       "tier": "http"
     },
@@ -33,7 +33,7 @@
       "module": "Brotli",
       "tagline": "RFC 7932 Brotli codec — decoder (v0.1) + one-shot encoder (v0.2) + streaming encoder (v0.3) + drain() for multi-coding composition (v0.4) + streaming decoder (v0.5) + true memory-streaming decode (v0.6). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-brotli",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -60,7 +60,7 @@
       "module": "CBOR",
       "tagline": "RFC 8949 CBOR encoder + decoder — Sendable, Foundation-free; outputs Bytes for wire use.",
       "repo": "https://github.com/bare-swift/swift-cbor",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -78,7 +78,7 @@
       "module": "ContentEncoding",
       "tagline": "HTTP Content-Encoding multiplexer — identity / gzip / deflate / br one-shot encode + decode (v0.4) + single-coding streaming encode (v0.5) + multi-coding streaming encode (v0.6) + streaming decode (v0.7) + true memory-streaming for deflate/gzip/zlib chains (v0.8) + uniform true memory-streaming for all coding chains including br (v0.9). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-content-encoding",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -105,7 +105,7 @@
       "module": "Deflate",
       "tagline": "RFC 1951 DEFLATE codec — inflate (v0.1) + one-shot encode (v0.2) + streaming encode (v0.3) + drain() for multi-coding composition (v0.4) + streaming-symmetric decode API (v0.5) + true memory-streaming decode (v0.6) + sync flush, window bits and bounded drain for permessage-deflate (v0.7). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-deflate",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -114,7 +114,7 @@
       "module": "DistributedTracingBridge",
       "tagline": "Apple swift-distributed-tracing → swift-tracing-otlp adapter with W3C TraceContext extract/inject — Sendable, bootstrap-friendly.",
       "repo": "https://github.com/bare-swift/swift-distributed-tracing-bridge",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -132,7 +132,7 @@
       "module": "Gzip",
       "tagline": "RFC 1952 gzip codec — decoder (v0.1) + one-shot encoder (v0.2) + streaming encoder (v0.3) + drain() for multi-coding composition (v0.4) + streaming-symmetric decoder API (v0.5) + inherits true memory-streaming inflate from swift-deflate v0.6 (v0.6+). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-gzip",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -177,7 +177,7 @@
       "module": "JSONPatch",
       "tagline": "RFC 6902 JSON Patch operations on swift-json — Sendable, Foundation-free, atomic apply.",
       "repo": "https://github.com/bare-swift/swift-jsonpatch",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -204,7 +204,7 @@
       "module": "JSONSchemaLite",
       "tagline": "JSON Schema 2020-12 subset (type/required/properties/items/enum/const) — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-jsonschema-lite",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -222,7 +222,7 @@
       "module": "JWTVerify",
       "tagline": "JWS-compact JWT verifier and signer (HS256 + ES256 + ES384 + ES512 + EdDSA, with optional kid) — wraps swift-crypto. Sendable, Foundation-free public API.",
       "repo": "https://github.com/bare-swift/swift-jwt-verify",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "http"
     },
@@ -240,7 +240,7 @@
       "module": "LogBridge",
       "tagline": "Apple swift-log LogHandler that emits OTLP log records with automatic trace correlation — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-log-bridge",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -249,7 +249,7 @@
       "module": "LogOTLP",
       "tagline": "OpenTelemetry OTLP/logs encoder over HTTP+protobuf — Sendable, Foundation-free; outputs Bytes ready for HTTP POST.",
       "repo": "https://github.com/bare-swift/swift-log-otlp",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -258,7 +258,7 @@
       "module": "MetricsBridge",
       "tagline": "Apple swift-metrics MetricsFactory that emits OTLP metric records with automatic exemplar correlation — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-metrics-bridge",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -276,7 +276,7 @@
       "module": "MsgPack",
       "tagline": "MessagePack encoder + decoder — Sendable, Foundation-free; outputs Bytes for wire use.",
       "repo": "https://github.com/bare-swift/swift-msgpack",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -285,7 +285,7 @@
       "module": "Multipart",
       "tagline": "RFC 7578 multipart/form-data parser + serializer — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-multipart",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "http"
     },
@@ -294,7 +294,7 @@
       "module": "OAuth2Client",
       "tagline": "RFC 6749 OAuth 2.0 client — token endpoint (v0.1) + auth flow start (v0.2: auth URL + PKCE + state/nonce + Basic auth) + token caching + OIDC ID-token claims (v0.3). Sendable, public API Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-oauth2-client",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "http"
     },
@@ -303,7 +303,7 @@
       "module": "OTLPExporter",
       "tagline": "OpenTelemetry OTLP/metrics encoder over HTTP+protobuf — Sendable, Foundation-free; outputs Bytes ready for HTTP POST.",
       "repo": "https://github.com/bare-swift/swift-otlp-exporter",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -312,7 +312,7 @@
       "module": "OTLPJSON",
       "tagline": "OTLP/HTTP/JSON encoder for traces / logs / metrics — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-otlp-json",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -321,7 +321,7 @@
       "module": "Prometheus",
       "tagline": "Prometheus metrics + text exposition — Sendable, Foundation-free; standalone (no swift-metrics dep).",
       "repo": "https://github.com/bare-swift/swift-prometheus",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": "prometheus-client",
       "tier": "observability"
     },
@@ -357,7 +357,7 @@
       "module": "StatsD",
       "tagline": "StatsD wire-format encoder (Etsy + DogStatsD) — Sendable, Foundation-free; outputs Bytes for UDP send.",
       "repo": "https://github.com/bare-swift/swift-statsd",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source_crate": null,
       "tier": "observability"
     },
@@ -384,7 +384,7 @@
       "module": "TracingOTLP",
       "tagline": "OpenTelemetry OTLP/traces encoder over HTTP+protobuf — Sendable, Foundation-free; outputs Bytes ready for HTTP POST.",
       "repo": "https://github.com/bare-swift/swift-tracing-otlp",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -393,7 +393,7 @@
       "module": "URI",
       "tagline": "WHATWG URL parser + serializer with auto-IDNA Unicode hostname encoding — Sendable, Foundation-free; outputs Bytes for HTTP wire use.",
       "repo": "https://github.com/bare-swift/swift-uri",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -429,7 +429,7 @@
       "module": "Zlib",
       "tagline": "RFC 1950 zlib codec — decoder (v0.1) + one-shot encoder (v0.2) + streaming encoder (v0.3) + drain() for multi-coding composition (v0.4) + streaming-symmetric decoder API (v0.5) + inherits true memory-streaming inflate from swift-deflate v0.6 (v0.6+). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-zlib",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -582,7 +582,7 @@
       "module": "WebSocket",
       "tagline": "Sans-IO WebSocket (RFC 6455) frames, connection state machine and handshake on swift-http types, with permessage-deflate (RFC 7692) — Sendable, Foundation-free; a port of tungstenite and ratchet_deflate.",
       "repo": "https://github.com/bare-swift/swift-websocket",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "source_crate": "tungstenite",
       "tier": "io"
     }

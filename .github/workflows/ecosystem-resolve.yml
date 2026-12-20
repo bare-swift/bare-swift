@@ -1,0 +1,29 @@
+# Resolves every package in packages/index.json, at its indexed version, in one graph
+# (RFC-0054 D4). A failure means two indexed packages cannot be used together.
+name: ecosystem-resolve
+
+on:
+  pull_request:
+    paths:
+      - packages/index.json
+      - scripts/ecosystem-resolve.py
+      - .github/workflows/ecosystem-resolve.yml
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Swift
+        uses: SwiftyLab/setup-swift@latest
+        with:
+          swift-version: "6.4"
+      - name: Resolve the index in one graph
+        run: python3 scripts/ecosystem-resolve.py "$RUNNER_TEMP/ecosystem"
