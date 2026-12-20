@@ -543,7 +543,7 @@ Production rule: bridge BoringSSL or libsodium. Pure-Swift crypto without audite
 | IMAP | `imap`, `async-imap` | T3 | |
 | POP3 | `pop3`, `async-pop` | T2 | |
 | MIME / email parsing | `mail-parser`, `mailparse`, `email-encoding` | T2 | |
-| WebSockets | `tokio-tungstenite`, `tungstenite`, `async-tungstenite`, `fastwebsockets`, `ws` | T2 | Shipped: [swift-websocket](https://github.com/bare-swift/swift-websocket) 0.1, a sans-IO port of `tungstenite` 0.30.0 (RFC-0051); served through the upgrade hook in swift-http-server 0.2, which passes Autobahn cases 1–10. permessage-deflate is next (gate 54–56). |
+| WebSockets | `tokio-tungstenite`, `tungstenite`, `async-tungstenite`, `fastwebsockets`, `ws` | T2 | Shipped: [swift-websocket](https://github.com/bare-swift/swift-websocket) 0.2, a sans-IO port of `tungstenite` 0.30.0 (RFC-0051) with permessage-deflate from `ratchet_deflate` 1.2.1 (RFC-0052); served through the upgrade hook in swift-http-server 0.2, whose Echo example passes Autobahn cases 1–13. Compression speed is next (gate 57–58). |
 | TCP/UDP framing | `tokio-util` (codec) | T2 | |
 | MQTT | `rumqttc`, `paho-mqtt`, `mqtt-protocol` | T2 | |
 | AMQP / RabbitMQ | `lapin`, `amiquip` | T3 | |
