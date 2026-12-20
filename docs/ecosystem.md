@@ -359,7 +359,7 @@ Production rule: bridge BoringSSL or libsodium. Pure-Swift crypto without audite
 | Crypto provider | `ring`, `aws-lc-rs`, `aws-lc-sys`, `openssl`, `boring`, `boring-sys`, `mbedtls` | ❌ | Bridge BoringSSL. |
 | SHA-2 family | `sha2` | T1 | |
 | SHA-3 / Keccak | `tiny-keccak`, `sha3`, `keccak` | T2 | |
-| SHA-1 (legacy) | `sha1`, `sha1_smol` | T1 | |
+| SHA-1 (legacy) | `sha1`, `sha1_smol` | T1 | Shipped: [swift-sha1](https://github.com/bare-swift/swift-sha1) 0.1, from `sha1_smol` 1.0.1 (RFC-0051). |
 | MD5 (legacy) | `md-5`, `md5` | T1 | |
 | BLAKE2 / BLAKE3 | `blake2`, `blake3` | T2 | BLAKE3 has SIMD. |
 | RIPEMD | `ripemd` | T1 | |
@@ -543,7 +543,7 @@ Production rule: bridge BoringSSL or libsodium. Pure-Swift crypto without audite
 | IMAP | `imap`, `async-imap` | T3 | |
 | POP3 | `pop3`, `async-pop` | T2 | |
 | MIME / email parsing | `mail-parser`, `mailparse`, `email-encoding` | T2 | |
-| WebSockets | `tokio-tungstenite`, `tungstenite`, `async-tungstenite`, `fastwebsockets`, `ws` | T2 | |
+| WebSockets | `tokio-tungstenite`, `tungstenite`, `async-tungstenite`, `fastwebsockets`, `ws` | T2 | Shipped: [swift-websocket](https://github.com/bare-swift/swift-websocket) 0.1, a sans-IO port of `tungstenite` 0.30.0 (RFC-0051); server upgrade hook follows in swift-http-server 0.2. |
 | TCP/UDP framing | `tokio-util` (codec) | T2 | |
 | MQTT | `rumqttc`, `paho-mqtt`, `mqtt-protocol` | T2 | |
 | AMQP / RabbitMQ | `lapin`, `amiquip` | T3 | |
