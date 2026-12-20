@@ -85,3 +85,26 @@ S7 applies to new 1.0 candidates. The 1.0 packages were reviewed against it duri
 - **Accepted**
 - Date: 2026-12-20
 - Notes: Found by the Phase 61 audit. Phase 62 builds it. Satish delegated direction ("complete autonomy … completing project").
+
+## Amendment 1 (2026-12-20, during Phase 62)
+
+Building D1–D4 for the four remaining parsers found three things the RFC got wrong or left out.
+
+**A1: swift-toml counts table headers and dotted keys.** D1 said headers (`[a.b.c]`) and dotted keys don't recurse. They don't while parsing, but the result is a nested tree, and converting it to `TOMLValue` recurses once per level. A 200,000-segment `[a.a.…]`, `[[a.a.…]]` or `a.a.… = 1` crashed with SIGSEGV, and a long dotted key inside an inline table ran out of memory. swift-toml 0.3.0 therefore counts every table and array between the root table and a value: header segments, dotted-key segments, arrays of tables (an array plus a table), inline arrays and inline tables. The root is depth 0.
+
+**A2: declared sizes are checked before allocating.** A five-byte header could make swift-cbor or swift-msgpack reserve room for 2^31 or 2^32 elements and abort, and a CBOR count above `Int.max` trapped. Both now compare a declared count or length with the bytes that remain (at least one byte per array element, two per map entry, the full length for strings) and throw `truncated` first. This is the allocation half of S7. msgpack ext payloads don't recurse, so they don't count as a level.
+
+**A3: 128 levels must fit a 512 KiB stack in a debug build.** The macOS CI job runs tests in debug builds on 512 KiB secondary-thread stacks. Two parsers failed there at exactly 128 levels:
+
+- swift-msgpack's recursive `decode` held the whole format switch, several KiB per frame in debug. It now handles arrays and maps only and hands every other format to a non-inlined leaf function.
+- swift-jsonpath spends about eight frames per filter nested in a filter's query. A bracketed segment inside a filter (`@[…]`) now counts as a level too.
+
+To check this locally on Linux, run the debug tests with `ulimit -s 512`. All five parsers pass there: json, toml and jsonpath need more than 256 KiB, cbor and msgpack pass at 256 KiB.
+
+| Package | Release | Counts as a level |
+|---|---|---|
+| swift-json | 0.2.0 | array, object |
+| swift-cbor | 0.4.0 | array, map, tag |
+| swift-msgpack | 0.4.0 | array, map |
+| swift-toml | 0.3.0 | header segment, dotted-key segment, array of tables (2), inline array, inline table |
+| swift-jsonpath | 0.2.0 | filter, `!` operand, parentheses, function call, bracket inside a filter |
