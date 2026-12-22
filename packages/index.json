@@ -33,7 +33,7 @@
       "module": "Brotli",
       "tagline": "RFC 7932 Brotli codec — decoder (v0.1) + one-shot encoder (v0.2) + streaming encoder (v0.3) + drain() for multi-coding composition (v0.4) + streaming decoder (v0.5) + true memory-streaming decode (v0.6). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-brotli",
-      "version": "0.7.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -60,7 +60,7 @@
       "module": "CBOR",
       "tagline": "RFC 8949 CBOR encoder + decoder — Sendable, Foundation-free; outputs Bytes for wire use.",
       "repo": "https://github.com/bare-swift/swift-cbor",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -78,7 +78,7 @@
       "module": "ContentEncoding",
       "tagline": "HTTP Content-Encoding multiplexer — identity / gzip / deflate / br one-shot encode + decode (v0.4) + single-coding streaming encode (v0.5) + multi-coding streaming encode (v0.6) + streaming decode (v0.7) + true memory-streaming for deflate/gzip/zlib chains (v0.8) + uniform true memory-streaming for all coding chains including br (v0.9). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-content-encoding",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -168,7 +168,7 @@
       "module": "JSON",
       "tagline": "RFC 8259 JSON parser + serializer — Sendable, Foundation-free, non-Codable.",
       "repo": "https://github.com/bare-swift/swift-json",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -186,7 +186,7 @@
       "module": "JSONPath",
       "tagline": "RFC 9535 JSONPath query expressions over swift-json — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-jsonpath",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -276,7 +276,7 @@
       "module": "MsgPack",
       "tagline": "MessagePack encoder + decoder — Sendable, Foundation-free; outputs Bytes for wire use.",
       "repo": "https://github.com/bare-swift/swift-msgpack",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -285,7 +285,7 @@
       "module": "Multipart",
       "tagline": "RFC 7578 multipart/form-data parser + serializer — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-multipart",
-      "version": "0.2.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "http"
     },
@@ -303,7 +303,7 @@
       "module": "OTLPExporter",
       "tagline": "OpenTelemetry OTLP/metrics encoder over HTTP+protobuf — Sendable, Foundation-free; outputs Bytes ready for HTTP POST.",
       "repo": "https://github.com/bare-swift/swift-otlp-exporter",
-      "version": "0.2.0",
+      "version": "1.0.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -339,7 +339,7 @@
       "module": "PublicSuffix",
       "tagline": "Mozilla Public Suffix List (PSL) longest-match lookup — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-publicsuffix",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source_crate": "publicsuffix",
       "tier": "format"
     },
@@ -366,7 +366,7 @@
       "module": "Time",
       "tagline": "Foundation-free wall-clock time primitives (Instant, Duration, Calendar), RFC 3339 / RFC 1123 / ISO 8601 parsers and humantime durations — Sendable.",
       "repo": "https://github.com/bare-swift/swift-time",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "source_crate": null,
       "tier": "foundation"
     },
@@ -375,7 +375,7 @@
       "module": "TOML",
       "tagline": "TOML 1.0 parser + serializer — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-toml",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": null,
       "tier": "format"
     },
@@ -384,7 +384,7 @@
       "module": "TracingOTLP",
       "tagline": "OpenTelemetry OTLP/traces encoder over HTTP+protobuf — Sendable, Foundation-free; outputs Bytes ready for HTTP POST.",
       "repo": "https://github.com/bare-swift/swift-tracing-otlp",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -555,7 +555,7 @@
       "module": "Net",
       "tagline": "Async TCP, UDP and Unix sockets for Swift concurrency on swift-poll (async-io) — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-net",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source_crate": "async-io",
       "tier": "io"
     },
