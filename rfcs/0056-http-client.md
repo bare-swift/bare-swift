@@ -105,6 +105,7 @@ Each timeout is applied with swift-net's `withTimeout` around its phase and thro
 
 - Response heads are limited by `maxResponseHeaderSize`, enforced by swift-http1.
 - `readAll` stops at `limit` decoded bytes and throws `.bodyTooLarge(limit:)`. Decompression goes through swift-content-encoding with the same limit as its output cap, so a 10 KB gzip bomb cannot expand past it.
+- **That cap doesn't exist yet (D10).** swift-gzip 0.7 and swift-zlib 0.7 inflate with `Deflate.inflate`, which has no output limit. swift-brotli 1.0 caps at 64 MiB, but only internally. swift-content-encoding 0.11 has no limit parameter. A client that sends `Accept-Encoding` on top of these would expand any bomb it receives in full. D10 fixes that first.
 - A chunked response's chunk-size lines are limited by swift-http1 (`maxChunkSizeLineBytes`).
 - Redirects are capped by `maxRedirects`, and a redirect to a different scheme or port is a new connection, never a reuse.
 
@@ -156,11 +157,25 @@ Measured on one machine against swift-http-server's `Serve` example, keep-alive:
 - p50 and p99 latency;
 - compared against the old one-shot example client, which this replaces.
 
+### D10: Bounded decompression (S7)
+
+Before the client can decode responses, every decoder it uses has to take an output limit:
+
+| Package | Release | Adds |
+|---|---|---|
+| swift-gzip | 0.8.0 | `Gzip.decode(_:maxOutput:)` and `Streaming.Decoder(maxOutput:)`; inflates with `Deflate.Streaming.Decoder(maxOutput:)` (swift-deflate 0.7+), which already enforces one |
+| swift-zlib | 0.8.0 | the same for zlib |
+| swift-brotli | 1.1.0 | `Brotli.decode(_:maxOutput:)` and `Streaming.Decoder(maxOutput:)`, making the internal `outputCap` public. Additive, so a 1.x minor |
+| swift-content-encoding | 0.12.0 | `ContentEncoding.decode(_:contentEncoding:maxOutput:)` and `Streaming.Decoder(contentEncoding:maxOutput:)`, passing the limit to every stage |
+
+Exceeding the limit throws the package's existing "output too large" error where one exists, or a new `outputLimitExceeded(limit:)` case. The defaults stay as they are (unbounded for gzip and zlib, 64 MiB for brotli), so no caller changes behaviour without asking. Each gets a hostile-input test: a 10 KB input that expands past a 1 MiB limit throws instead of allocating.
+
 ### D9: Sequencing
 
-1. **Phase 63a:** swift-net 0.4.0 (D1). Small; tagged before 63b.
-2. **Phase 63b:** swift-http-client 0.1.0. Needs a new repository with GitHub Pages from Satish.
-3. swift-http-server's `Examples/Fetch` switches to `HTTPClient`, and `HTTPExamples/Client.swift` is deleted. Examples only, no library release.
+1. **Phase 63a:** swift-net 0.4.0 (D1). Done: swift-net#4.
+2. **Phase 63b:** bounded decompression (D10): gzip, zlib and brotli first, then content-encoding.
+3. **Phase 63c:** swift-http-client 0.1.0. Needs a new repository with GitHub Pages from Satish.
+4. swift-http-server's `Examples/Fetch` switches to `HTTPClient`, and `HTTPExamples/Client.swift` is deleted. Examples only, no library release.
 
 ## Alternatives considered
 
@@ -184,6 +199,7 @@ Measured on one machine against swift-http-server's `Serve` example, keep-alive:
 ## Migration impact
 
 - swift-net 0.4.0 adds two error cases (minor). Its dependents (swift-http-server, swift-signal) pick it up through their `from:` ranges. `NetError` is already documented as non-frozen, and neither dependent switches over it exhaustively; this is checked again before release.
+- swift-gzip 0.8.0, swift-zlib 0.8.0, swift-brotli 1.1.0 and swift-content-encoding 0.12.0 add overloads only (D10). swift-content-encoding's dependents pick up 0.12 through `from:`; gzip and zlib's through theirs.
 - New package swift-http-client. Index: one new package, tier `http`.
 - swift-http-server `Examples` only.
 
