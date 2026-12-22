@@ -16,7 +16,7 @@ This document reviews Phase 61 (the 41D 1.0 batch, under [`docs/stability.md`](.
 | 2 | Stability criteria applied; drop-outs recorded with a reason | ✓ PASS: 4 of 7 candidates reached 1.0 (item 2) |
 | 3 | RFC-0055 D1–D6 met | ✓ PASS, after amendment 1 (item 3) |
 | 4 | At least one substantive design decision recorded | ✓ PASS: S7, and a debug-stack budget (item 4) |
-| 5 | CI integrity | ✓ PASS, with one finding: a link failure that tests can't see (item 5) |
+| 5 | CI integrity | ✓ PASS, with two findings: a link failure that tests can't see, and 1.0 releases merged before their dependents (item 5) |
 | 6 | Next-phase anchor recorded | ✓ PASS: see item 7 |
 
 ---
@@ -97,6 +97,10 @@ Tests can't catch this, so the gap is in CI: no job links a package into an exec
 
 - `ecosystem-resolve` could also *build* a small executable that imports every indexed module, on Linux. That catches link failures across the whole index at once.
 - `package-ci` could run the Linux debug tests with `ulimit -s 512`, so the stack budget in item 4 is checked on every PR rather than only where macOS happens to run it.
+
+**A second finding: the 1.0 releases split the graph.** This PR's first `ecosystem-resolve` run failed. Seven packages still asked for `from: "0.x"` of a package that Phase 61 took to 1.0: content-encoding (brotli), and tracing-otlp, log-otlp, distributed-tracing-bridge, otlp-json, log-bridge and metrics-bridge (otlp-exporter). In SwiftPM, `from: "0.2.0"` stops below 1.0.0, so none of them could share a build with the new releases. This is exactly the split RFC-0054 repaired in Phase 60, and S2 already requires the fix. Phase 61 merged the 1.0 releases without bumping their dependents. They are being released in three layers, in dependency order, and this index includes their new versions.
+
+The rule this adds: **a 1.0 release is not done until every indexed dependent's floor accepts it.** Before merging a 1.0 PR, list its dependents (`ecosystem-resolve` with the candidate versions finds them) and prepare their floor bumps in the same phase.
 
 ## Item 6: What was checked, and what wasn't
 

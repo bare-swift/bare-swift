@@ -78,7 +78,7 @@
       "module": "ContentEncoding",
       "tagline": "HTTP Content-Encoding multiplexer — identity / gzip / deflate / br one-shot encode + decode (v0.4) + single-coding streaming encode (v0.5) + multi-coding streaming encode (v0.6) + streaming decode (v0.7) + true memory-streaming for deflate/gzip/zlib chains (v0.8) + uniform true memory-streaming for all coding chains including br (v0.9). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-content-encoding",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -384,7 +384,7 @@
       "module": "TracingOTLP",
       "tagline": "OpenTelemetry OTLP/traces encoder over HTTP+protobuf — Sendable, Foundation-free; outputs Bytes ready for HTTP POST.",
       "repo": "https://github.com/bare-swift/swift-tracing-otlp",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source_crate": null,
       "tier": "observability"
     },
