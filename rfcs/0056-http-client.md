@@ -208,3 +208,17 @@ Exceeding the limit throws the package's existing "output too large" error where
 - **Accepted**
 - Date: 2026-12-22
 - Notes: The Phase 63 anchor from gate 61–62. Satish delegated direction ("complete autonomy … completing project").
+
+## Amendment 1: what the build found (2026-12-23)
+
+Phase 63b and 63c were built while tags could not be pushed, against local checkouts of the unreleased dependencies (SwiftPM mirrors to local repositories with local tags). What changed from the text above:
+
+- **`Response` is `ClientResponse`.** `HTTP.Response<Body>` already exists, and every caller imports `HTTP` for `RequestHead`, so the name was ambiguous at each use. `ResponseBody` keeps its name. Unresolved question 1 is answered as the text expected: a class, with a dropped unread body closing its connection.
+- **`redirectHistory` is `[URI]?`**, `nil` unless `saveRedirectHistory`, as ureq's `Option`. It holds the first URI and every one followed.
+- **`ClientError` has a 13th case, `requestBody(String)`**, for a `.stream` closure that throws or produces a different number of bytes than its `length`. D6 had no case for it.
+- **`RequestBody` gains `.text(_:contentType:)`**, and `.stream` takes an optional `contentType`. `Agent` gains `head`, `delete`, `put`, `patch` and `closeIdleConnections()`.
+- **Decoding is per body, not per read.** swift-content-encoding's streaming decoder returns its output at `finish()`, so a compressed body comes from `read()` in one piece at the end. The limit still applies while decoding (D10), so this costs latency, not safety. A streaming decoder that yields output as it goes is a content-encoding follow-up.
+- **The client decodes only what it asked for.** When the request carries its own `Accept-Encoding`, the body is returned as sent; when the client added the default one, it decodes and removes `Content-Encoding` and `Content-Length`.
+- **Tier `io`, not `http`**, like swift-http-server: it does socket I/O, so the macOS-green-before-merge rule applies.
+- **swift-content-encoding 0.12.0 also adds an error case**, `outputLimitExceeded(limit:)`, so it is not overloads only. It is a 0.x minor, and the package's own exhaustive-switch test was updated.
+- **D8, measured** (Linux, 4 cores, client and server in one process, 64 tasks × 500 requests of a 1 KiB GET, `Examples/ClientLoad`): a raw keep-alive socket client that does not parse responses reaches 49–55k req/s; `Agent` with its pool sized to the task count reaches 29–35k req/s (p50 1.8–2.2 ms, p99 2.5–3.0 ms), about 60–65% of the raw client; with pooling off (the old one-shot shape) 15k req/s. That is under the 70% target. Profiling was not available in the container (no `perf`; valgrind crashes on the binary). Removing the task group when no timeout is set, parsing default headers once, an atomic in place of a lock per body, and a pool keyed by host each moved the number within the run-to-run noise, which points at per-request parsing and allocation shared with the server (swift-http1 and swift-http), not the agent. The gap goes to the gate retrospective as an open item.

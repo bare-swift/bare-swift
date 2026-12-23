@@ -33,7 +33,7 @@
       "module": "Brotli",
       "tagline": "RFC 7932 Brotli codec — decoder (v0.1) + one-shot encoder (v0.2) + streaming encoder (v0.3) + drain() for multi-coding composition (v0.4) + streaming decoder (v0.5) + true memory-streaming decode (v0.6). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-brotli",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -78,7 +78,7 @@
       "module": "ContentEncoding",
       "tagline": "HTTP Content-Encoding multiplexer — identity / gzip / deflate / br one-shot encode + decode (v0.4) + single-coding streaming encode (v0.5) + multi-coding streaming encode (v0.6) + streaming decode (v0.7) + true memory-streaming for deflate/gzip/zlib chains (v0.8) + uniform true memory-streaming for all coding chains including br (v0.9). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-content-encoding",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -114,7 +114,7 @@
       "module": "DistributedTracingBridge",
       "tagline": "Apple swift-distributed-tracing → swift-tracing-otlp adapter with W3C TraceContext extract/inject — Sendable, bootstrap-friendly.",
       "repo": "https://github.com/bare-swift/swift-distributed-tracing-bridge",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -132,7 +132,7 @@
       "module": "Gzip",
       "tagline": "RFC 1952 gzip codec — decoder (v0.1) + one-shot encoder (v0.2) + streaming encoder (v0.3) + drain() for multi-coding composition (v0.4) + streaming-symmetric decoder API (v0.5) + inherits true memory-streaming inflate from swift-deflate v0.6 (v0.6+). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-gzip",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -240,7 +240,7 @@
       "module": "LogBridge",
       "tagline": "Apple swift-log LogHandler that emits OTLP log records with automatic trace correlation — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-log-bridge",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -249,7 +249,7 @@
       "module": "LogOTLP",
       "tagline": "OpenTelemetry OTLP/logs encoder over HTTP+protobuf — Sendable, Foundation-free; outputs Bytes ready for HTTP POST.",
       "repo": "https://github.com/bare-swift/swift-log-otlp",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -258,7 +258,7 @@
       "module": "MetricsBridge",
       "tagline": "Apple swift-metrics MetricsFactory that emits OTLP metric records with automatic exemplar correlation — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-metrics-bridge",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -312,7 +312,7 @@
       "module": "OTLPJSON",
       "tagline": "OTLP/HTTP/JSON encoder for traces / logs / metrics — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-otlp-json",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": null,
       "tier": "observability"
     },
@@ -429,7 +429,7 @@
       "module": "Zlib",
       "tagline": "RFC 1950 zlib codec — decoder (v0.1) + one-shot encoder (v0.2) + streaming encoder (v0.3) + drain() for multi-coding composition (v0.4) + streaming-symmetric decoder API (v0.5) + inherits true memory-streaming inflate from swift-deflate v0.6 (v0.6+). Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-zlib",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "source_crate": null,
       "tier": "compression"
     },
@@ -468,6 +468,15 @@
       "version": "0.1.0",
       "source_crate": "ureq-proto",
       "tier": "http"
+    },
+    {
+      "name": "swift-http-client",
+      "module": "HTTPClient",
+      "tagline": "An HTTP/1.1 client with a connection pool, redirects, per-phase timeouts and bounded decompression, on swift-net and swift-http1 (ureq) — Sendable, Foundation-free.",
+      "repo": "https://github.com/bare-swift/swift-http-client",
+      "version": "0.1.0",
+      "source_crate": "ureq",
+      "tier": "io"
     },
     {
       "name": "swift-http-server",

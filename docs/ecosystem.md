@@ -336,7 +336,7 @@ The big one. Without swift-nio, you must build the reactor yourself.
 | Future combinators | `futures`, `futures-util`, `futures-core`, `futures-channel`, `futures-executor`, `futures-io`, `futures-macro`, `futures-sink`, `futures-task`, `futures-timer`, `futures-intrusive`, `futures-retry` | T2 | Swift `AsyncSequence` covers most. |
 | Async traits | `async-trait`, `async-recursion` | ❌ | Swift native. |
 | Async streams | `tokio-stream`, `async-stream`, `futures-async-stream` | ❌ | Swift `AsyncSequence`. |
-| Async I/O | `tokio::io`, `async-fs`, `async-net`, `async-process` | T3 | Shipped: [swift-net](https://github.com/bare-swift/swift-net) 0.2 (TCP, UDP and Unix domain sockets, from `async-io`; RFC-0047). |
+| Async I/O | `tokio::io`, `async-fs`, `async-net`, `async-process` | T3 | Shipped: [swift-net](https://github.com/bare-swift/swift-net) 0.4 (TCP, UDP and Unix domain sockets, from `async-io`; RFC-0047), with a host-name resolver since 0.4 (RFC-0056). |
 | Codec framing | `tokio-util` (codec), `asynchronous-codec` | T2 | |
 | Async timers | `tokio::time`, `futures-timer`, `wasm-timer` | T2 | |
 | Single-threaded async | `monoio`, `glommio`, `tokio_uring` | T4 | |
@@ -593,7 +593,7 @@ Production rule: bridge BoringSSL or libsodium. Pure-Swift crypto without audite
 | Strongly-typed headers | `headers`, `headers-core`, `accept-language` | T2 | |
 | MIME types | `mime`, `mime_guess`, `infer` | T1 | |
 | Content negotiation | `accept-language`, `mediatype` | T1 | |
-| HTTP client high-level | `reqwest`, `ureq`, `isahc`, `surf`, `awc`, `attohttpc`, `minreq` | T3 | |
+| HTTP client high-level | `reqwest`, `ureq`, `isahc`, `surf`, `awc`, `attohttpc`, `minreq` | T3 | Shipped: [swift-http-client](https://github.com/bare-swift/swift-http-client) 0.1, a port of `ureq` 3.6.0's `Agent` over swift-http1 and swift-net (RFC-0056): connection pool, redirects, per-phase timeouts and bounded decompression. Plain HTTP only; no TLS. |
 | HTTP signatures | `http-signature-normalization`, `httpsig` | T2 | |
 | Cookies | `cookie`, `cookie_store` | T2 | |
 | HTTP caching | `http-cache`, `http-cache-semantics` | T2 | |
