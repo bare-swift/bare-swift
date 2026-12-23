@@ -159,7 +159,7 @@
       "module": "IDNA",
       "tagline": "Internationalized Domain Names — UTS #46 + NFC + RFC 3492 Punycode. Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-idna",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source_crate": "idna",
       "tier": "format"
     },
@@ -393,7 +393,7 @@
       "module": "URI",
       "tagline": "WHATWG URL parser + serializer with auto-IDNA Unicode hostname encoding — Sendable, Foundation-free; outputs Bytes for HTTP wire use.",
       "repo": "https://github.com/bare-swift/swift-uri",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source_crate": null,
       "tier": "format"
     },
