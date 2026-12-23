@@ -7,6 +7,7 @@ on:
     paths:
       - packages/index.json
       - scripts/ecosystem-resolve.py
+      - scripts/link-check.py
       - .github/workflows/ecosystem-resolve.yml
   schedule:
     - cron: "17 6 * * 1"
@@ -18,12 +19,12 @@ permissions:
 jobs:
   resolve:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Install Swift
         uses: SwiftyLab/setup-swift@latest
         with:
           swift-version: "6.4"
-      - name: Resolve the index in one graph
-        run: python3 scripts/ecosystem-resolve.py "$RUNNER_TEMP/ecosystem"
+      - name: Resolve the index in one graph, and link each package (RFC-0058 D1)
+        run: python3 scripts/ecosystem-resolve.py --link "$RUNNER_TEMP/ecosystem"

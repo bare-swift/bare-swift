@@ -141,7 +141,7 @@
       "module": "HdrHistogram",
       "tagline": "HdrHistogram — fixed-precision-per-decade quantile structure; Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-hdrhistogram",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source_crate": "hdrhistogram",
       "tier": "observability"
     },
@@ -357,7 +357,7 @@
       "module": "StatsD",
       "tagline": "StatsD wire-format encoder (Etsy + DogStatsD) — Sendable, Foundation-free; outputs Bytes for UDP send.",
       "repo": "https://github.com/bare-swift/swift-statsd",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "source_crate": null,
       "tier": "observability"
     },
