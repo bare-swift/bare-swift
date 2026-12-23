@@ -339,7 +339,7 @@
       "module": "PublicSuffix",
       "tagline": "Mozilla Public Suffix List (PSL) longest-match lookup — Sendable, Foundation-free.",
       "repo": "https://github.com/bare-swift/swift-publicsuffix",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source_crate": "publicsuffix",
       "tier": "format"
     },

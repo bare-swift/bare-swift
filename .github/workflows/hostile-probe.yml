@@ -1,0 +1,37 @@
+# Feeds hostile input to every indexed parser at its indexed version
+# (RFC-0059). A crash, a timeout, or any input slower than 2 s fails the run.
+name: hostile-probe
+
+on:
+  pull_request:
+    paths:
+      - packages/index.json
+      - probes/**
+      - scripts/hostile-probe.py
+      - .github/workflows/hostile-probe.yml
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Swift
+        uses: SwiftyLab/setup-swift@latest
+        with:
+          swift-version: "6.4"
+      - name: Probe every target
+        run: python3 scripts/hostile-probe.py "$RUNNER_TEMP/hostile-probe"
+      - name: Keep crashing inputs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hostile-probe-crashes
+          path: ${{ runner.temp }}/hostile-probe/crashes/
+          if-no-files-found: ignore
