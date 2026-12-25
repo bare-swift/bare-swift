@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft (waiting on the project lead's choice of approach) |
+| Status | Accepted |
 | Author | Claude (for @satishbabariya) |
 | Created | 2026-12-23 |
-| Resolution | _(filled at merge)_ |
+| Resolution | Accepted 2026-12-24: the project lead chose option 1 (port rustls on swift-crypto) |
 
 ## Summary
 
@@ -19,7 +19,7 @@ Almost every real HTTP request is HTTPS. Without TLS, the client is only useful 
 2. **Bind the platform's TLS** (OpenSSL on Linux, Network.framework on macOS). Quickest, but adds a C system dependency the project has avoided, two code paths with different behaviour, and OpenSSL version drift on Linux.
 3. **No TLS.** Leave HTTPS to a proxy or sidecar.
 
-This draft follows option 1; the project lead decides (decision card in the Phase 63–66 thread).
+The project lead chose option 1 on 2026-12-24.
 
 ## Proposal
 
@@ -36,12 +36,12 @@ TLS 1.3 client only (RFC 8446). No TLS 1.2, no server, no session resumption or 
 
 | Phase | Package | Ports | Tier |
 |---|---|---|---|
-| 67 | swift-x509 (module `X509`) | rustls-webpki 0.103: DER, certificate parsing, path building, name and validity checks, signature checks through a protocol | tls |
+| 67 | swift-webpki (modules `WebPKI`, `WebPKICrypto`) | rustls-webpki 0.103: DER, certificate parsing, path building, name and validity checks, signature checks through a protocol; `WebPKICrypto` has the algorithms | tls |
 | 67 | swift-webpki-roots (module `WebPKIRoots`) | webpki-roots 1.0: the Mozilla root store as data | tls |
 | 68 | swift-tls (module `TLS`) | rustls 0.23 client: a sans-IO handshake and record layer (`feed` bytes in, `read` plain text and bytes to send out), like swift-websocket | tls |
 | 69 | swift-http-client 0.2 | `https` URLs: `Agent` wraps the TCP stream in `TLS.ClientConnection` | io |
 
-swift-x509 parses without swift-crypto; only signature verification needs it, in swift-tls. That keeps certificate parsing usable on its own.
+`WebPKI` parses and builds paths without swift-crypto; the algorithms are in a second module, `WebPKICrypto`, so certificate parsing stays usable on its own. The package was first called swift-x509, renamed before any code was pushed: Apple's swift-certificates already has a module named `X509`, and two modules with one name can't be in the same build.
 
 ### D3: Crypto policy (amends RFC-0045 D1)
 
@@ -49,13 +49,23 @@ swift-crypto stays the only sanctioned Foundation-linking dependency. It may now
 
 ### D4: Tests
 
-- swift-x509: rustls-webpki's test suite and its certificate fixtures, ported under RFC-0002.
+- swift-webpki: rustls-webpki's test suite and its certificate fixtures, ported under RFC-0002.
 - swift-tls: rustls's client unit tests where they don't need its server; RFC 8448 example handshake traces as byte-level vectors; and handshakes against `openssl s_server` in CI (Linux has it) with each cipher suite, key exchange and signature scheme, plus wrong-host, expired and untrusted certificates.
 - The hostile-input probe (RFC-0059) gets targets for certificate parsing and for the TLS record and handshake parsers.
 
 ### D5: Bounds (S7)
 
 Record size 2^14 + 256 bytes, handshake messages up to 64 KiB, certificate chains up to 10 certificates and 64 KiB in all, ASN.1 nesting up to 32 levels. All are errors, not crashes, and the probe checks them.
+
+### D6: Phase 67 result
+
+swift-webpki 0.1.0 ports rustls-webpki 0.103.17 with 284 tests (the repository's `tests/` from the git tag, the `src/` unit tests, Chromium's signed-data vectors and the rustls-pki-types server name tables). Not in 0.1:
+
+- Certificate revocation lists. Browsers' and rustls's default verifiers don't check them either; the 139 CRL tests can be ported with CRL support later.
+- P-521 and ML-DSA, which upstream has only with its `aws-lc-rs` backend. The port follows the `ring` backend.
+- BetterTLS, which upstream runs only on request (`#[ignore]`). It becomes an opt-in job.
+
+Path building parses each intermediate once rather than per attempt, and certificates share one storage object. The worst-case budget test (200,000 path-building steps) went from 51 s to 8 s in a debug build.
 
 ## Alternatives considered
 
