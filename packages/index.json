@@ -594,6 +594,33 @@
       "version": "0.2.1",
       "source_crate": "tungstenite",
       "tier": "io"
+    },
+    {
+      "name": "swift-webpki",
+      "module": "WebPKI",
+      "tagline": "Foundation-free X.509 path validation for TLS, ported from rustls-webpki; signatures via swift-crypto.",
+      "repo": "https://github.com/bare-swift/swift-webpki",
+      "version": "0.1.0",
+      "source_crate": "rustls-webpki",
+      "tier": "tls"
+    },
+    {
+      "name": "swift-webpki-roots",
+      "module": "WebPKIRoots",
+      "tagline": "The Mozilla root store as swift-webpki trust anchors, from webpki-roots.",
+      "repo": "https://github.com/bare-swift/swift-webpki-roots",
+      "version": "0.1.0",
+      "source_crate": "webpki-roots",
+      "tier": "tls"
+    },
+    {
+      "name": "swift-tls",
+      "module": "TLS",
+      "tagline": "A sans-IO TLS 1.3 client ported from rustls, on swift-webpki and swift-crypto.",
+      "repo": "https://github.com/bare-swift/swift-tls",
+      "version": "0.1.0",
+      "source_crate": "rustls",
+      "tier": "tls"
     }
   ]
 }

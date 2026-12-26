@@ -398,13 +398,13 @@ Production rule: bridge BoringSSL or libsodium. Pure-Swift crypto without audite
 
 | Need | Rust crate(s) | Tier | Notes |
 |---|---|---|---|
-| TLS implementation | `rustls`, `native-tls`, `openssl`, `boring`, `s2n-tls`, `mbedtls` | T4 | Bridge BoringSSL. |
+| TLS implementation | `rustls`, `native-tls`, `openssl`, `boring`, `s2n-tls`, `mbedtls` | T4 | Shipped: [swift-tls](https://github.com/bare-swift/swift-tls) 0.1, a sans-IO port of the `rustls` 0.23.49 TLS 1.3 client on swift-crypto (RFC-0060). No TLS 1.2, no server side yet. |
 | TLS-over-async | `tokio-rustls`, `tokio-native-tls`, `async-tls`, `async-native-tls` | T1 | |
-| Cert validation | `rustls-webpki`, `webpki` | T4 | Bridge a vetted impl. |
+| Cert validation | `rustls-webpki`, `webpki` | T4 | Shipped: [swift-webpki](https://github.com/bare-swift/swift-webpki) 0.1, a port of `rustls-webpki` 0.103.17; signature checks on swift-crypto. No CRLs yet. |
 | Cert types | `rustls-pki-types` | T1 | |
 | OS trust store | `rustls-native-certs`, `native-tls`, `system-configuration` | T2 | |
 | PEM parsing | `pem`, `pem-rfc7468`, `rustls-pemfile` | T1 | |
-| Mozilla root CA bundle | `webpki-roots`, `webpki-root-certs` | T1 | Just data. |
+| Mozilla root CA bundle | `webpki-roots`, `webpki-root-certs` | T1 | Shipped: [swift-webpki-roots](https://github.com/bare-swift/swift-webpki-roots) 0.1, from `webpki-roots` 1.0.12. |
 | ASN.1 / DER | `der`, `der_derive`, `asn1`, `asn1-rs`, `picky-asn1`, `rasn`, `simple_asn1` | T3 | |
 | X.509 cert | `x509-cert`, `x509-parser`, `picky` | T3 | |
 | PKCS encodings | `pkcs1`, `pkcs5`, `pkcs7`, `pkcs8`, `pkcs10`, `pkcs12`, `cms` | T2 | |
