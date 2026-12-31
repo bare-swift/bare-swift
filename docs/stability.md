@@ -14,7 +14,7 @@ A package may tag 1.0.0 only when all of the following hold. Its 1.0 PR descript
 | S4 | Settled: no public API change in the last two minor releases, or in the last 60 days, whichever is longer. | CHANGELOG |
 | S5 | Guarded: `check-api-stability: true` in the package's `ci.yml`, and green against the latest tag. | CI `api-stability` job |
 | S6 | The error enum is either `@frozen`, or documented as non-frozen, telling adopters to add a `default:` case. | DocC on the error type |
-| S7 | Bounded: a parser or decoder of untrusted input cannot be driven into unbounded recursion or allocation by its input. Nesting is limited, and output size is limited where the format can expand, as in decompression (added by RFC-0055). | Tests with hostile input |
+| S7 | Bounded: a parser or decoder of untrusted input cannot be driven into unbounded recursion or allocation by its input. Nesting is limited, and output size is limited where the format can expand, as in decompression (added by RFC-0055). | Tests with hostile input, and a passing target in `probes/` for each untrusted-input entry point (RFC-0059) |
 
 ## What 1.0 promises
 

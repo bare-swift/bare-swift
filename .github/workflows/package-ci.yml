@@ -23,6 +23,11 @@ on:
         required: false
         type: boolean
         default: false  # turn on per-package once a tag exists
+      small-stack:
+        description: "Run the Linux debug tests again on a 512 KiB stack (RFC-0058 D3), the size of a macOS secondary thread's stack. Turn off only with a reason in the package's EXCEPTIONS.md."
+        required: false
+        type: boolean
+        default: true
       docc-target:
         description: "Restrict DocC build to a single target (e.g., 'PrometheusMetrics' for packages with multiple library deps where dep DocC warns under --warnings-as-errors)."
         required: false
@@ -59,6 +64,29 @@ jobs:
         run: swift build -c release -Xswiftc -strict-concurrency=complete
       - name: Test
         run: swift test --parallel -Xswiftc -strict-concurrency=complete
+
+  # RFC-0058: checks that tests can't make. Linux only, so they report
+  # without waiting for a macOS runner.
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bare-swift/bare-swift
+          path: .bare-swift
+      - name: Install Swift
+        uses: SwiftyLab/setup-swift@latest
+        with:
+          swift-version: "6.4"
+      - name: Link the library products into an executable
+        run: python3 .bare-swift/scripts/link-check.py . "$RUNNER_TEMP/link-check"
+      - name: Test (debug) on a 512 KiB stack
+        if: ${{ inputs.small-stack }}
+        # glibc sizes new threads' stacks from RLIMIT_STACK, so this limits
+        # the Swift concurrency and test threads too, as on macOS.
+        run: ulimit -s 512 && swift test
 
   sanitizers:
     if: ${{ inputs.run-sanitizers }}
