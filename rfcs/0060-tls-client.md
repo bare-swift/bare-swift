@@ -57,6 +57,8 @@ swift-crypto stays the only sanctioned Foundation-linking dependency. It may now
 
 Record size 2^14 + 256 bytes, handshake messages up to 64 KiB, certificate chains up to 10 certificates and 64 KiB in all, ASN.1 nesting up to 32 levels. All are errors, not crashes, and the probe checks them.
 
+*Amended after Phase 68:* the ports keep the crates' own bounds instead. Records carry at most 2^14 bytes of plaintext (2^14 + 256 of ciphertext) and handshake messages at most 64 KiB (rustls), so a certificate chain is bounded by the 64 KiB Certificate message, not by a count. Path building takes at most 6 intermediates, 100 signature checks and 200,000 build steps (rustls-webpki). Certificate DER is parsed against its fixed structure, with no generic recursion, so there is no nesting depth to limit. The probe has targets for both (`tls-client-flight`, `tls-client-chunked`, `webpki-certificate`).
+
 ### D6: Phase 67 result
 
 swift-webpki 0.1.0 ports rustls-webpki 0.103.17 with 284 tests (the repository's `tests/` from the git tag, the `src/` unit tests, Chromium's signed-data vectors and the rustls-pki-types server name tables). Not in 0.1:
@@ -66,6 +68,10 @@ swift-webpki 0.1.0 ports rustls-webpki 0.103.17 with 284 tests (the repository's
 - BetterTLS, which upstream runs only on request (`#[ignore]`). It becomes an opt-in job.
 
 Path building parses each intermediate once rather than per attempt, and certificates share one storage object. The worst-case budget test (200,000 path-building steps) went from 51 s to 8 s in a debug build.
+
+### D7: Phase 68 result
+
+swift-tls 0.1.0 ports the rustls 0.23.49 TLS 1.3 client, sans-IO, with 124 tests: RFC 8448 sections 3, 5, 6 and 7 replayed byte for byte, rustls's key schedule, deframer, joiner, handshake codec and client tests, an in-memory test server for refusal cases with 1,500 mutated handshake messages, and handshakes against `openssl s_server` (skipped where OpenSSL 3 is missing). swift-webpki-roots 0.1.0 carries the Mozilla roots from webpki-roots 1.0.12. Porting found two bugs, both fixed before release: no automatic KeyUpdate at the AES-GCM confidentiality limit (2^24 records), and the has-decrypted flag being reset on a key change, which let a plaintext alert through after the handshake. Not in 0.1: `https` in swift-http-client (Phase 69), TLS 1.2, resumption, 0-RTT and client certificates.
 
 ## Alternatives considered
 
